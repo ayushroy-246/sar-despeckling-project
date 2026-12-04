@@ -1,23 +1,34 @@
+
 """Shared settings. Everyone imports from here so paths and constants never disagree."""
 from pathlib import Path
+import os
 
 ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "data" / "images"
-CACHE_DIR = ROOT / "data" / "cache"
-CKPT_DIR = ROOT / "checkpoints"
-RESULTS_DIR = ROOT / "results"
 
-for d in (DATA_DIR, CACHE_DIR, CKPT_DIR, RESULTS_DIR):
+# Use Kaggle dataset path when running on Kaggle;
+# otherwise, use the local project data folder.
+if os.environ.get("KAGGLE_KERNEL_RUN_TYPE"):
+    DATA_DIR = Path("/kaggle/input/datasets/ayushroynitjsr/sar-bsds500-images/images")
+    OUTPUT_DIR = Path("/kaggle/working/sar_despeckle_outputs")
+else:
+    DATA_DIR = ROOT / "data" / "images"
+    OUTPUT_DIR = ROOT
+
+CACHE_DIR = OUTPUT_DIR / "data" / "cache"
+CKPT_DIR = OUTPUT_DIR / "checkpoints"
+RESULTS_DIR = OUTPUT_DIR / "results"
+
+for d in (CACHE_DIR, CKPT_DIR, RESULTS_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
-PATCH = 64            # patch size (use 32 if you use the CIFAR fallback)
-LOW, HIGH = 0.05, 1.0 # clean image value range
+PATCH = 64
+LOW, HIGH = 0.05, 1.0
 BATCH_SIZE = 32
 EPOCHS = 25
 LR = 1e-3
-BASE_CH = 32          # U-Net width (use 16 on CPU)
+BASE_CH = 32
 SEED = 42
-TEST_SEED = 999       # fixed noise for the test set
+TEST_SEED = 999
 LOSS_NAMES = ["naive", "corrected", "gamma"]
 
 
