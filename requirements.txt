@@ -1,0 +1,11 @@
+numpy
+scipy
+scikit-image
+pillow
+matplotlib
+pandas
+tqdm
+torch
+torchvision
+# only needed for real_sar_demo.py with GeoTIFFs:
+rasterio
