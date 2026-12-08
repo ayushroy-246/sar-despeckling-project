@@ -7,5 +7,6 @@ pandas
 tqdm
 torch
 torchvision
+streamlit
 # only needed for real_sar_demo.py with GeoTIFFs:
-rasterio
+rasterio 
